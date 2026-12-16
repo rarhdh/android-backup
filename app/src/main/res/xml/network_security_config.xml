@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- ✅ 允许所有明文和 HTTPS 流量（信任系统证书） -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+
+    <!-- ✅ 你的服务器域名 - 明确允许 HTTPS -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">soulnet.fun</domain>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </domain-config>
+
+    <!-- ✅ CDN 域名 -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">lhcos-ea836-1302028792.cos.ap-shanghai.myqcloud.com</domain>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </domain-config>
+
+    <!-- ✅ 高德地图 API 域名（新增） -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">restapi.amap.com</domain>
+        <domain includeSubdomains="true">lbs.amap.com</domain>
+        <domain includeSubdomains="true">webapi.amap.com</domain>
+        <domain includeSubdomains="true">a.amap.com</domain>
+        <domain includeSubdomains="true">m.amap.com</domain>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </domain-config>
+
+    <!-- ✅ 开发调试信任所有证书（debug 模式生效） -->
+    <debug-overrides>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </debug-overrides>
+</network-security-config>

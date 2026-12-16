@@ -1,0 +1,1 @@
+const l=r=>r&&r.power!==void 0?r.power:0,e=r=>r>=1e4?{label:"SSS",color:"#fbbf24"}:r>=8e3?{label:"SS",color:"#a78bfa"}:r>=6e3?{label:"S",color:"#60a5fa"}:r>=4e3?{label:"A",color:"#34d399"}:r>=2e3?{label:"B",color:"#9ca3af"}:{label:"C",color:"#6b7280"};export{l as c,e as g};

@@ -1,0 +1,21 @@
+{
+	"appId": "com.soulnet.app",
+	"appName": "SoulNet",
+	"webDir": "dist",
+	"server": {
+		"url": "https://soulnet.fun",
+		"androidScheme": "https",
+		"allowNavigation": [
+			"*"
+		]
+	},
+	"plugins": {
+		"SplashScreen": {
+			"launchShowDuration": 0,
+			"launchAutoHide": false,
+			"backgroundColor": "#0a0a1a",
+			"splashFullScreen": true,
+			"splashImmersive": true
+		}
+	}
+}

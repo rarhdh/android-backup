@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- ============================================================ -->
+    <!-- ✅ 前台服务权限（视频通话必需） -->
+    <!-- ============================================================ -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+
+    <!-- ============================================================ -->
+    <!-- 摄像头权限 -->
+    <!-- ============================================================ -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- 摄像头功能声明 -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+
+    <!-- ============================================================ -->
+    <!-- 网络权限 -->
+    <!-- ============================================================ -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- ============================================================ -->
+    <!-- 位置权限 -->
+    <!-- ============================================================ -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+
+    <!-- ============================================================ -->
+    <!-- 通知权限 -->
+    <!-- ============================================================ -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- ============================================================ -->
+    <!-- ✅ 录音权限（语音识别 / 视频通话必需） -->
+    <!-- ============================================================ -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+
+    <!-- ============================================================ -->
+    <!-- ✅ Android 12+ 蓝牙权限（部分语音识别需要） -->
+    <!-- ============================================================ -->
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+
+    <!-- ============================================================ -->
+    <!-- ✅ 存储权限（缓存音频文件） -->
+    <!-- ============================================================ -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+
+    <!-- ============================================================ -->
+    <!-- ✅ 检测是否有麦克风硬件 -->
+    <!-- ============================================================ -->
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+
+    <!-- ============================================================ -->
+    <!-- Application -->
+    <!-- ============================================================ -->
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:usesCleartextTraffic="true">
+        <meta-data
+            android:name="com.amap.api.v2.apikey"
+            android:value="6B:66:22:1F:95:52:AD:8A:38:9A:3C:9C:2A:2B:52:3F:2F:74:F9:94" />
+        <!-- ✅ SplashActivity 作为启动页 -->
+        <activity
+            android:name=".SplashActivity"
+            android:theme="@style/AppTheme.NoActionBar"
+            android:exported="true"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- ✅ MainActivity 移除 LAUNCHER，只保留普通入口 -->
+        <activity
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation"
+            android:name=".MainActivity"
+            android:label="@string/title_activity_main"
+            android:theme="@style/AppTheme.NoActionBarLaunch"
+            android:launchMode="singleTask"
+            android:exported="false"
+        />
+
+        <!-- ============================================================ -->
+        <!-- ✅ 视频通话前台服务 -->
+        <!-- ============================================================ -->
+        <service
+            android:name=".VideoCallService"
+            android:foregroundServiceType="camera|microphone"
+            android:exported="false"
+        />
+
+        <!-- ============================================================ -->
+        <!-- FileProvider -->
+        <!-- ============================================================ -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>

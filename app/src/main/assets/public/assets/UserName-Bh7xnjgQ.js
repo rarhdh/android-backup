@@ -1,0 +1,1 @@
+import{j as t}from"./index-BuiotN6B.js";function m({user:n,className:e=""}){if(!n)return null;const a=n.nameGlow||n.name_glow;let l=e;a&&(l+=" name-glow-effect");const o=n.neonColor||n.neon_color||null;return t.jsx("span",{className:l,style:{display:"inline-flex",alignItems:"center",...o?{"--name-glow-color":o}:{}},children:n.username})}export{m as U};

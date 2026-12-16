@@ -1,0 +1,11 @@
+.gradle/
+build/
+app/build/
+capacitor-cordova-android-plugins/
+local.properties
+*.keystore
+*.pem
+*.key
+node_modules/
+*.apk
+*.aab

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SoulNet</string>
+    <string name="title_activity_main">SoulNet</string>
+    <string name="package_name">com.soulnet.app</string>
+    <string name="custom_url_scheme">com.soulnet.app</string>
+</resources>
